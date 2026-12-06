@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Medicine Reminder</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1 data-i18n="title">Medicine Reminder</h1>
+    <p data-i18n="tagline">Never miss a tablet</p>
+  </header>
+
+  <main>
+    <section id="speakCard" class="card hidden">
+      <p id="speakText" class="speak-text"></p>
+      <button id="speakBtn" data-i18n="listenBtn">Listen</button>
+      <p id="speakNote" class="hint"></p>
+    </section>
+
+    <section id="userBar" class="card userbar hidden">
+      <span id="helloText"></span>
+      <button id="logoutBtn" type="button" class="secondary small" data-i18n="logout">Log out</button>
+    </section>
+
+    <section class="card">
+      <label for="lang" data-i18n="language">Language</label>
+      <select id="lang">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+      </select>
+    </section>
+
+    <section id="authCard" class="card hidden">
+      <h2 id="authTitle"></h2>
+      <form id="authForm" novalidate>
+        <div id="nameRow">
+          <label for="name" data-i18n="nameLabel">Your name</label>
+          <input id="name" type="text" maxlength="60" autocomplete="name" />
+        </div>
+        <label for="email" data-i18n="emailLabel">Email</label>
+        <input id="email" type="email" maxlength="200" inputmode="email" autocomplete="username" autocapitalize="none" />
+        <label for="password" data-i18n="passwordLabel">Password</label>
+        <input id="password" type="password" maxlength="72" autocomplete="current-password" />
+        <p id="passwordHint" class="hint hidden" data-i18n="passwordHint">At least 8 characters.</p>
+        <p id="authError" class="error hidden" role="alert"></p>
+        <button id="authSubmit" type="submit"></button>
+      </form>
+      <button id="authToggle" type="button" class="link"></button>
+    </section>
+
+    <div id="appView" class="hidden">
+
+    <section class="card">
+      <h2 data-i18n="step1">1. Turn on reminders</h2>
+      <p id="status" class="status"></p>
+      <button id="enableBtn" data-i18n="enableBtn">Turn on reminders</button>
+      <button id="testBtn" class="secondary hidden" data-i18n="test">Send test notification</button>
+      <button id="voiceBtn" class="secondary" data-i18n="voiceBtn">Test voice</button>
+      <p class="hint" data-i18n="iosHint">On iPhone: tap Share, then "Add to Home Screen", and open the app from there.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="step2">2. Add a medicine</h2>
+      <form id="form">
+        <label for="medicine" data-i18n="medicine">Medicine name</label>
+        <input id="medicine" type="text" maxlength="100" required />
+
+        <label for="dose" data-i18n="dose">Dose (optional)</label>
+        <input id="dose" type="text" maxlength="50" placeholder="1 tablet" />
+
+        <label data-i18n="daysLabel">Days of the week</label>
+        <div id="days" class="days"></div>
+
+        <label data-i18n="times">Times to take on those days</label>
+        <div id="times"></div>
+        <button type="button" id="addTime" class="link" data-i18n="addTime">+ Add another time</button>
+
+        <label for="duration" data-i18n="durationLabel">Number of days (leave empty to keep going)</label>
+        <input id="duration" type="number" min="1" max="365" inputmode="numeric" />
+
+        <button type="submit" data-i18n="save">Save reminder</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="yourList">Your reminders</h2>
+      <ul id="list"></ul>
+      <p id="empty" class="hint" data-i18n="empty">No reminders yet.</p>
+    </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
